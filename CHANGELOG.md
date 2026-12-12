@@ -8,3 +8,5 @@ Triangulated USC warnings, a rolling log, Clery statistics and two LAPD datasets
 Added four proposed pilots, court evidence requirements and optional cohort analysis. No judge-level conclusions.
 ## E · 2026-12-12
 Consolidated all milestones on main. Moved years above the map, limited details to 10, added optional street tiles, a data refresh endpoint, source links, bounded question routing, quality metrics and responsive navigation. Zoom reveals individual cell counts. The default keeps only neighborhood names and the campus anchor. Milestone letters describe history only.
+## Street map · 2026-12-12
+Embedded city street and freeway geometry. Replaced optional map tiles with a toggle for the crime overlay. Kept the iOS preview readable without scripts.

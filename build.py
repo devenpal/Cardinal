@@ -5,7 +5,7 @@ import json
 def render():
     def read(path):
         return Path(path).read_text(encoding='utf8')
-    page = read('page.html')
+    page = read('page.html').replace('@roads@',read('data/base.svg')).replace('@labels@',read('data/labels.json'))
     for name in ('campus','evidence','policy','metrics'):
         p=Path(f'data/{name}.json')
         obj=json.loads(read(p)) if p.exists() else None

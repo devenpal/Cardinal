@@ -17,15 +17,17 @@ const selected=a=>a.filter(r=>inside(r[2],r[3]))
 function bar(label,n,max){
  return '<div class=row><span>'+label+'</span><b>'+fmt(n)+'</b></div><div class=bar><i style="width:'+100*n/Math.max(1,max)+'%"></i></div>'
 }
-function streets(){
- if(!$('streets').checked)return ''
- const z=scale>1.8?14:13,n=2**z,cx=(180-118.2851)/360*n,cy=(1-Math.asinh(Math.tan(34.0222*Math.PI/180))/Math.PI)*n/2
- const size=24901*Math.cos(34.0222*Math.PI/180)/n*54
- let s=''
- for(let i=Math.floor(cx-300/size);i<cx+300/size;i++)
- for(let j=Math.floor(cy-300/size);j<cy+300/size;j++)
- s+='<image x="'+(300+(i-cx)*size)+'" y="'+(300+(j-cy)*size)+'" width="'+(size+.1)+'" height="'+(size+.1)+'" href="https://tile.openstreetmap.org/'+z+'/'+i+'/'+j+'.png"/>'
- return s
+function cartography(){
+ const small=tiles.clientWidth<460
+ const labels=roadLabels.map(([name,x,y,angle],i)=>{
+   if(scale<1.5&&![0,2,4,5,7,11,12,14].includes(i))return ''
+   if(scale<2.2&&i>17)return ''
+   if(scale<3.3&&i===22)return ''
+   let size=(small?14:11)/Math.pow(scale,.72)
+   return '<text class="roadlabel" font-size="'+size+'" transform="translate('+x+' '+y+') rotate('+angle+')" text-anchor="middle">'+name+'</text>'
+ }).join('')
+ let places=[['KOREATOWN',245,116],['DOWNTOWN',407,179],['WEST ADAMS',126,304],['SOUTH LA',312,532]]
+ return labels+places.map(([t,x,y])=>'<text class="roadlabel place" text-anchor="middle" font-size="'+(small?15:13)/Math.sqrt(scale)+'" x="'+x+'" y="'+y+'">'+t+'</text>').join('')
 }
 function transform(){
  dx=Math.max(-300*(scale-1),Math.min(300*(scale-1),dx))
@@ -35,7 +37,7 @@ function transform(){
 function draw(){
  const all=rows(year,feed),a=selected(all),counts={}
  for(const r of all){let k=r[2]+','+r[3];counts[k]=(counts[k]||0)+r[5]}
- const compact=scale<1.5
+ const compact=scale<2.2||!$('streets').checked
  const peak=Math.max(1,...Object.values(counts))
  $('stamp').textContent='Snapshot '+data.asof+'  /  Latest selected-feed occurrence '+data.grid.filter(r=>r[0]===feed&&r[1]===year).map(r=>r[6]).sort().pop()+' · Publication may lag.'
  $('feed').innerHTML=(year===2024?['Legacy','NIBRS']:[system(year)]).map(f=>'<option '+(f===feed?'selected':'')+'>'+f+'</option>').join('')
@@ -47,18 +49,17 @@ function draw(){
  $('warning').textContent='2023 uses legacy records. 2024* shows one partial feed at a time. 2025 and 2026* use NIBRS. 2026 is incomplete. Avoid direct comparisons across the transition.'
  $('breakdown').innerHTML=names.map((v,i)=>i&&(!kind||kind===i)?bar(v,sum(a.filter(r=>codes[r[4]]===i)),sum(a)):'').join('')
  $('recent').innerHTML='<h2>Latest occurrence by category</h2>'+ (a.length?[...new Set(a.sort((r,s)=>s[6].localeCompare(r[6])).map(r=>codes[r[4]]))].map(i=>'<div class=row>'+names[i]+'<small>'+a.find(r=>codes[r[4]]===i)[6]+'</small></div>').join(''):'No matching rows')+'<div id="reports"></div>'
- let s='<defs><clipPath id="radius"><circle cx="300" cy="300" r="270"/></clipPath></defs>'+streets()+'<g clip-path="url(#radius)">'
+ let s='<defs><clipPath id="radius"><circle cx="300" cy="300" r="270"/></clipPath></defs>'+'<g clip-path="url(#radius)">'
  for(let x=-5;x<5;x++)for(let y=-5;y<5;y++){
   if(Math.hypot(Math.abs(x+.5)-.5,Math.abs(y+.5)-.5)>=5)continue
-  let n=counts[x+','+y]||0,t=Math.sqrt(n/peak),color=['#f6e4bd','#efbf83','#db875c','#b94b46','#81263d','#511529'][Math.floor(5*t)]
+  let n=counts[x+','+y]||0,t=Math.sqrt(n/peak),color=['#ffe7a0','#ffbb59','#ef8047','#dc4930','#b22134','#680023'][Math.floor(5*t)]
   let left=300+x*54,top=246-y*54,tx=left+27,ty=top+27
   const d=Math.hypot(tx-300,ty-300)
   if(d>248){tx=300+(tx-300)*248/d;ty=300+(ty-300)*248/d}
-  s+='<g class="tile" tabindex="0" role="button" aria-label="Cell '+x+','+y+' · '+n+' rows" data-x="'+x+'" data-y="'+y+'"><rect x="'+left+'" y="'+top+'" width="54" height="54" fill="'+color+'" fill-opacity="'+($('streets').checked?.50:.95)+'" stroke="'+(cell&&inside(x,y)?'#111':'#fff')+'" stroke-width="'+(cell&&inside(x,y)?4:1)+'"/><text pointer-events="none" x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="'+(t>=.6&&!$('streets').checked?'white':'#331423')+'">'+(compact||d>268?'':n)+'</text></g>'
+  s+='<g class="tile" tabindex="0" role="button" aria-label="Cell '+x+','+y+' · '+n+' rows" data-x="'+x+'" data-y="'+y+'"><rect x="'+left+'" y="'+top+'" width="54" height="54" fill="'+color+'" fill-opacity="'+($('streets').checked?(n?(.16+.32*t):0):0)+'" stroke="'+(cell&&inside(x,y)?'#431022':$('streets').checked?'#ffffff70':'none')+'" stroke-width="'+(cell&&inside(x,y)?4:1)+'"/><text pointer-events="none" x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" font-size="'+(14/Math.pow(scale,.8))+'" font-weight="bold" fill="'+(t>=.6&&!$('streets').checked?'white':'#331423')+'">'+(compact||d>268?'':n)+'</text></g>'
  }
- const places=[[-1.7,2.7,'Koreatown'],[2.2,2.1,'Downtown'],[-3.1,-.1,'West Adams'],[.5,-2.7,'South LA']]
- const labels=compact&&!$('streets').checked?places.map(([x,y,t])=>'<text class="landmark" text-anchor="middle" x="'+(300+x*54)+'" y="'+(300-y*54)+'">'+t+'</text>').join(''):''
- tiles.innerHTML=s+labels+'</g><circle cx="300" cy="300" r="270" stroke="#732440" stroke-width="1.5" fill="none" pointer-events="none"/><g pointer-events="none"><rect x="278" y="289" width="44" height="22" rx="10" fill="#241928"/><text x="300" y="305" text-anchor="middle" fill="#ffd380" font-size="14" font-weight="bold">USC</text></g>'
+ const markerSize=Math.min(1.1,(tiles.clientWidth<460?1.35:1)/scale)
+ $('overlay').innerHTML=s+'</g>'+cartography()+'<circle cx="300" cy="300" r="270" stroke="#76233b" stroke-width="1.6" vector-effect="non-scaling-stroke" fill="none" pointer-events="none"/><g transform="translate(300 300) scale('+markerSize+')" pointer-events="none"><circle r="6" fill="#69132c" stroke="white" stroke-width="2"/><rect x="-21" y="-30" width="42" height="22" rx="6" fill="#54122a"/><text y="-14" text-anchor="middle" fill="#ffe4a6" font-size="14" font-weight="bold">USC</text></g>'
  transform()
  $('legend').innerHTML='0 <span style="display:inline-block;width:64px;height:9px;background:linear-gradient(90deg,#f6e4bd,#b94b46,#511529)"></span> '+peak+' rows'
  $('monthly').innerHTML='<h2>Monthly context · full radius, all five categories</h2><p>'+feed+' · '+year+' · months without data omitted</p>'
@@ -69,11 +70,12 @@ function draw(){
  if(typeof loadReports==='function')loadReports()
 }
 function pick(y){year=y;feed=system(y);draw()}
-function zoom(f){let v=Math.min(5,Math.max(1,scale*f));dx*=v/scale;dy*=v/scale;scale=v;draw()}
+function zoom(f){let v=Math.min(8,Math.max(1,scale*f));dx*=v/scale;dy*=v/scale;scale=v;draw()}
 $('plus').onclick=()=>zoom(1.5)
 $('minus').onclick=()=>zoom(1/1.5)
 $('reset').onclick=$('clear').onclick=()=>{scale=1;dx=dy=0;cell=null;draw()}
 $('streets').onchange=draw
+tiles.onwheel=e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.25:.8)}}
 tiles.onpointerdown=e=>{drag=[e.clientX,e.clientY,dx,dy,e.target.closest('.tile')];tiles.setPointerCapture(e.pointerId)}
 tiles.onpointermove=e=>{if(drag){dx=drag[2]+(e.clientX-drag[0])*600/tiles.clientWidth;dy=drag[3]+(e.clientY-drag[1])*600/tiles.clientWidth;transform()}}
 function choose(el){if(el){cell=[+el.dataset.x,+el.dataset.y];draw()}}

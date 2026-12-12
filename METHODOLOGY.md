@@ -16,7 +16,7 @@ For reproducibility, data/campus.json includes the four exact aggregate URLs. Al
 | Aggravated assault | 230 | 13A |
 | Homicide | 110 | 09A |
 
-These are selected codes, not a complete crosswalk. Other legacy attempts and specialized codes are omitted. A darker cell means more rows under the current filters. Square-root scaling and a changing maximum make sparse cells easier to see. Compare printed totals across views. The monthly chart always covers all five categories and the full radius. Neighborhood names provide orientation only. No exact pins or addresses. The map requests [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles only when enabled.
+These are selected codes, not a complete crosswalk. Other legacy attempts and specialized codes are omitted. A darker cell means more rows under the current filters. Square-root scaling and a changing maximum make sparse cells easier to see. Compare printed totals across views. The monthly chart always covers all five categories and the full radius. Neighborhood names provide orientation only. No exact pins or addresses. The map embeds the [Los Angeles City street service](https://maps.lacity.org/arcgis/rest/services/Core/Master_street/MapServer) layers 4, 5 and 7, sampled on December 12, 2026 in WGS84. The same projection places roads and count cells. Minor streets, major streets and freeway paths are pre-rendered with bake.py (Pillow) from data/streets.svg. Label anchors follow selected major-road segments. Coverage can be sparse outside city limits.
 
 ## Verification is layered
 
