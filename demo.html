@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace LA · Record review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#192f31;font:15px/1.5 system-ui}
+header{background:#123334;color:white}header div,main{max-width:1140px;margin:auto;padding:22px 4%}
+header div,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+strong{font-size:21px;letter-spacing:-.6px}small,label{font:12px/1.6 monospace;letter-spacing:.04em}
+header small{color:#b0dfd1}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px}
+h2{font-size:21px}p,small{color:#536b69}button,input,select{font:inherit;border:1px solid #ccd6d3;background:white;color:inherit;padding:10px 14px;border-radius:7px;cursor:pointer}
+input{cursor:text;min-width:0;width:100%}button:hover,button[aria-pressed=true]{background:#e1f4ee;border-color:#197660}
+.primary{background:#126452;color:white;border:none}.primary:hover{background:#085040}
+.grid{display:grid;grid-template-columns:36% 1fr;gap:20px;margin:18px 0}
+aside,section{border:1px solid #d9dfdb;background:white;border-radius:12px;overflow:hidden;min-width:0}
+aside button{border:0;border-top:1px solid #e5eae6;border-radius:0;text-align:left;width:100%;padding:16px}
+b{overflow-wrap:anywhere}aside small{display:block;margin-top:6px}
+section{padding:24px;align-self:start}.filters{padding:14px;display:grid;gap:10px}
+.tag{font-size:12px;background:#edf0f0;padding:3px 8px;border-radius:5px}.Review{background:#ffedc3;color:#714805}.Suggested{background:#daf3e9;color:#09614e}
+hr{border:0;border-top:1px solid #e0e7e4;margin:18px 0}
+#choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.feature{display:grid;grid-template-columns:1.3fr 1fr 55px;gap:8px;align-items:center;font-size:13px;margin:10px 0}
+.track{background:#eef1ee;height:8px;position:relative;border-radius:4px}.track i{position:absolute;height:100%;border-radius:4px}
+output{display:block;margin-top:12px;color:#126452}
+@media(max-width:720px){.grid{display:block}aside{max-height:300px;overflow:auto;margin-bottom:15px}section{padding:16px}header div{padding:14px}main{padding:16px}}
+</style>
+<header><div><strong>Trace LA</strong><small>CRIME SCRAPER / RECORD LINKAGE</small></div></header>
+<main>
+<div class="line"><h1>Record review</h1><button class="primary" id="export">Export decisions ↓</button></div>
+<p id="summary"></p>
+<div class="grid">
+<aside><div class="filters"><input id="query" aria-label="Search reports" placeholder="Search street, date or ID">
+<select id="filter" aria-label="Filter reports"></select></div><div id="list"></div></aside>
+<section id="detail" aria-live="polite"></section>
+</div>
+<small>Model trained on simulated pairs. Scores rank candidates and do not establish identity. Decisions stay in this browser when local storage is available. Export before closing.</small>
+</main>
+<script>
+const data={"demo": true, "events": 6, "features": ["Street similarity", "Block agrees", "Age agrees", "Age conflicts", "Same day", "Days apart"], "rejected": 0, "rows": [{"article": {"age": 34, "date": "2024-05-01", "id": "12b4e2178fa3", "street": "1200 block of Pine Avenue"}, "count": 1, "matches": [{"effects": [3.1067675209229595, 2.23711715719855, 1.3495324750299909, 1.9326409177771928, 0.2065862440526037, 1.3333940519989371], "record": {"age": 34, "date": "2024-05-01", "id": "D-100", "street": "1200 Pine AV"}, "score": 0.9685310755384804, "values": [1.0, 1, 1, 0, 1, 0]}], "status": "Suggested"}, {"article": {"age": 42, "date": "2024-05-03", "id": "a80e7bacd695", "street": "1200 block of Laurel Avenue"}, "count": 4, "matches": [{"effects": [3.1067675209229595, 2.23711715719855, 1.3495324750299909, 1.9326409177771928, 0.2065862440526037, 1.3333940519989371], "record": {"age": 42, "date": "2024-05-03", "id": "D-102", "street": "1200 Laurel AV"}, "score": 0.9685310755384804, "values": [1.0, 1, 1, 0, 1, 0]}, {"effects": [3.1067675209229595, 2.23711715719855, 1.3495324750299909, 1.9326409177771928, 0.2065862440526037, 1.3333940519989371], "record": {"age": 42, "date": "2024-05-03", "id": "D-103", "street": "1200 Laurel AV"}, "score": 0.9685310755384804, "values": [1.0, 1, 1, 0, 1, 0]}, {"effects": [-1.4870424724721407, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, 0.8859848802880316], "record": {"age": 27, "date": "2024-05-04", "id": "D-104", "street": "1200 Grove AV"}, "score": 0.0015416093436499718, "values": [0.5882352941176471, 1, 0, 1, 0, 1]}, {"effects": [-2.4714303281996624, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, 0.43857570857712613], "record": {"age": 34, "date": "2024-05-01", "id": "D-100", "street": "1200 Pine AV"}, "score": 0.00036869110896755106, "values": [0.5, 1, 0, 1, 0, 2]}], "status": "Review"}, {"article": {"age": 27, "date": "2024-05-05", "id": "77a68b13457f", "street": "1200 block of Grove Avenue"}, "count": 4, "matches": [{"effects": [3.1067675209229595, 2.23711715719855, 1.3495324750299909, 1.9326409177771928, -0.039349760771924515, 0.8859848802880316], "record": {"age": 27, "date": "2024-05-04", "id": "D-104", "street": "1200 Grove AV"}, "score": 0.9389709670163271, "values": [1.0, 1, 1, 0, 0, 1]}, {"effects": [-1.4870424724721407, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, 0.43857570857712613], "record": {"age": 42, "date": "2024-05-03", "id": "D-102", "street": "1200 Laurel AV"}, "score": 0.0009860718743870535, "values": [0.5882352941176471, 1, 0, 1, 0, 2]}, {"effects": [-1.4870424724721407, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, 0.43857570857712613], "record": {"age": 42, "date": "2024-05-03", "id": "D-103", "street": "1200 Laurel AV"}, "score": 0.0009860718743870535, "values": [0.5882352941176471, 1, 0, 1, 0, 2]}, {"effects": [-2.0995504715914874, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -0.4562426348446848], "record": {"age": 34, "date": "2024-05-01", "id": "D-100", "street": "1200 Pine AV"}, "score": 0.00021858410375528384, "values": [0.5333333333333333, 1, 0, 1, 0, 4]}], "status": "Suggested"}, {"article": {"age": 51, "date": "2024-05-08", "id": "ba86532de6d3", "street": "1200 block of Brook Avenue"}, "count": 5, "matches": [{"effects": [-2.4714303281996624, 2.23711715719855, 1.3495324750299909, 1.9326409177771928, 0.2065862440526037, 1.3333940519989371], "record": {"age": 51, "date": "2024-05-08", "id": "D-106", "street": "1200 Cedar AV"}, "score": 0.10419880802919992, "values": [0.5, 1, 1, 0, 1, 0]}, {"effects": [-1.0768808659190068, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -0.4562426348446848], "record": {"age": 27, "date": "2024-05-04", "id": "D-104", "street": "1200 Grove AV"}, "score": 0.0006075602355579448, "values": [0.625, 1, 0, 1, 0, 4]}, {"effects": [-2.7995596134421694, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -0.9036518065555903], "record": {"age": 42, "date": "2024-05-03", "id": "D-102", "street": "1200 Laurel AV"}, "score": 6.94010325525737e-05, "values": [0.47058823529411764, 1, 0, 1, 0, 5]}, {"effects": [-2.7995596134421694, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -0.9036518065555903], "record": {"age": 42, "date": "2024-05-03", "id": "D-103", "street": "1200 Laurel AV"}, "score": 6.94010325525737e-05, "values": [0.47058823529411764, 1, 0, 1, 0, 5]}, {"effects": [-3.5870698980241866, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -1.7984701499774012], "record": {"age": 34, "date": "2024-05-01", "id": "D-100", "street": "1200 Pine AV"}, "score": 1.2905190771814203e-05, "values": [0.4, 1, 0, 1, 0, 7]}], "status": "Unmatched"}, {"article": {"age": 38, "date": "2024-05-10", "id": "511f2f9e8d8d", "street": "1200 block of Alder Avenue"}, "count": 5, "matches": [{"effects": [3.1067675209229595, 2.23711715719855, -0.32610479100533685, 1.9326409177771928, 0.2065862440526037, 1.3333940519989371], "record": {"age": 0, "date": "2024-05-10", "id": "D-108", "street": "1200 Alder AV"}, "score": 0.8520968805333413, "values": [1.0, 1, 0, 0, 1, 0]}, {"effects": [-1.0768808659190068, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, 0.43857570857712613], "record": {"age": 51, "date": "2024-05-08", "id": "D-106", "street": "1200 Cedar AV"}, "score": 0.0014853281146699098, "values": [0.625, 1, 0, 1, 0, 2]}, {"effects": [-1.4870424724721407, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -1.7984701499774012], "record": {"age": 42, "date": "2024-05-03", "id": "D-102", "street": "1200 Laurel AV"}, "score": 0.00010537912505577016, "values": [0.5882352941176471, 1, 0, 1, 0, 7]}, {"effects": [-1.4870424724721407, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -1.7984701499774012], "record": {"age": 42, "date": "2024-05-03", "id": "D-103", "street": "1200 Laurel AV"}, "score": 0.00010537912505577016, "values": [0.5882352941176471, 1, 0, 1, 0, 7]}, {"effects": [-2.4714303281996624, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -1.3510609782664957], "record": {"age": 27, "date": "2024-05-04", "id": "D-104", "street": "1200 Grove AV"}, "score": 6.15980160315322e-05, "values": [0.5, 1, 0, 1, 0, 6]}], "status": "Suggested"}, {"article": {"age": 23, "date": "2024-05-15", "id": "be6e9e659a89", "street": "1200 block of Mesa Avenue"}, "count": 2, "matches": [{"effects": [-2.0995504715914874, 2.23711715719855, -0.32610479100533685, 1.9326409177771928, -0.039349760771924515, -0.9036518065555903], "record": {"age": 0, "date": "2024-05-10", "id": "D-108", "street": "1200 Alder AV"}, "score": 0.0026299498499118747, "values": [0.5333333333333333, 1, 0, 0, 0, 5]}, {"effects": [-0.6120310451587889, 2.23711715719855, -0.32610479100533685, -1.004732262008876, -0.039349760771924515, -1.7984701499774012], "record": {"age": 51, "date": "2024-05-08", "id": "D-106", "street": "1200 Cedar AV"}, "score": 0.00025275700812839964, "values": [0.6666666666666666, 1, 0, 1, 0, 7]}], "status": "Unmatched"}]}, run='92edaab279b90fd1', $=id=>document.getElementById(id)
+let active=null, choice=0, decisions={}
+try {decisions=JSON.parse(localStorage.getItem(run)||'{}')}catch{}
+function node(tag,text,cls=''){
+  const n=document.createElement(tag)
+  n.className=cls
+  n.textContent=text
+  return n
+}
+function button(text,click,selected=false){
+  const b=node('button',text)
+  b.onclick=click
+  b.setAttribute('aria-pressed',selected)
+  return b
+}
+for(const label of ['All','Review','Suggested','Unmatched','Decided']){
+  const opt=node('option',label)
+  $('filter').append(opt)
+}
+function render(){
+  const filter=$('filter').value, q=$('query').value.trim().toLowerCase()
+  const rows=data.rows.filter(({article:a,status})=>
+    (filter==='All'||filter===status||(filter==='Decided'&&decisions[a.id]))&&
+    [a.street,a.id,a.date].join(' ').toLowerCase().includes(q))
+  $('summary').textContent=(data.demo?'Synthetic demo · ':'')+data.rows.length+' reports · '+data.events+' city records · '+data.rejected+' rejected inputs · '+Object.keys(decisions).length+' decisions'
+  const list=$('list'), detail=$('detail')
+  list.replaceChildren()
+  detail.replaceChildren()
+  if(!rows.includes(active)){active=rows[0];choice=0}
+  if(!active){detail.append(node('p','No reports match these filters.'));return}
+  for(const row of rows){
+    const a=row.article
+    const b=button('',()=>{active=row;choice=0;render()},active===row)
+    b.append(node('b',a.street),node('small',a.date+' · '+row.status+(decisions[a.id]?' ✓':'')))
+    list.append(b)
+  }
+  const {article:a,status,matches,count}=active
+  const line=node('div','','line')
+  line.append(node('small','REPORT / '+a.id),node('span',status,'tag '+status))
+  detail.append(line,node('h2',a.street),node('p',a.date+(a.inferred?' (year inferred)':'')+' · Age '+(a.age||'unknown')),node('hr',''))
+  const options=node('div','')
+  options.id='choices'
+  detail.append(node('b',count?'City candidates · showing '+matches.length+' of '+count:'No records in date window'),options)
+  matches.forEach((m,i)=>options.append(button(m.record.id+' · '+m.score.toFixed(3),()=>{choice=i;render()},choice===i)))
+  const match=matches[choice]
+  if(match){
+    const r=match.record
+    detail.append(node('b',r.street),node('p',r.date+' · Age '+(r.age||'unknown')),node('hr',''),
+      node('b','What moved the score?'),node('p','Feature contributions in log odds, relative to the training mean.'))
+    const scale=Math.max(1,...match.effects.map(Math.abs))
+    match.effects.forEach((v,i)=>{
+      const row=node('div','','feature'), track=node('div','','track'), bar=node('i','')
+      const width=48*Math.abs(v)/scale
+      bar.style.cssText='width:'+width+'%;left:'+(v<0?50-width:50)+'%;background:'+(v<0?'#c06643':'#15856f')
+      track.append(bar)
+      row.append(node('span',data.features[i]+' · '+Number(match.values[i].toFixed(2))),track,node('small',(v>=0?'+':'')+v.toFixed(2)))
+      detail.append(row)
+    })
+  }
+  function decide(value){
+    if(value)decisions[a.id]=value
+    else delete decisions[a.id]
+    try{localStorage.setItem(run,JSON.stringify(decisions))}catch{}
+    render()
+  }
+  const actions=node('div','','line')
+  if(match){
+    const accept=button('Link '+match.record.id,()=>decide({record:match.record.id}))
+    accept.className='primary'
+    actions.append(accept)
+  }
+  actions.append(button('No match',()=>decide({record:null})))
+  if(decisions[a.id]) actions.append(button('Undo',()=>decide(null)))
+  detail.append(node('hr',''),actions,node('output',decisions[a.id]?'Decision · '+(decisions[a.id].record??'No match'):'Awaiting review'))
+}
+$('query').oninput=$('filter').onchange=render
+$('export').onclick=()=>{
+  const link=node('a','')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({run,decisions},null,2)],{type:'application/json'}))
+  link.download='review-'+run+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+render()
+</script>
+</html>
