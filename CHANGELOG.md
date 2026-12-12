@@ -13,3 +13,6 @@ Embedded city street and freeway geometry. Replaced optional map tiles with a to
 
 ## Boundary and walkthrough
 A dashed line marks the five-mile study radius. A separate outline marks the selected one-mile cell, clipped at the outer edge. The distance scale updates when zooming. The study circle represents the research area, not USC jurisdiction. Added a narrated screen recording.
+
+## Guided tour · 2026-12-12
+Outlined all six navigation buttons. Replaced the original clip with a one-minute tour covering zoom in and out, the selected square, report details, year filtering, alerts, verification, policy, questions and quality checks.

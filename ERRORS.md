@@ -11,6 +11,6 @@
 | Browser screenshot API timed out | Used the Qt window capture for visual checks | Reviewed four widths |
 | Zoom controls obscured cells on phones | Moved controls below grid and simplified labels | Retested |
 | Linked model unavailable | Restrict model output to allowed labels and test a mock | Live model evaluation pending |
-| GitHub creation unavailable via connector | Created isolated local Git history and portable bundle | Remote requires signed-in session |
+| GitHub creation unavailable via connector | Created isolated local Git history and portable bundle | Resolved via GitHub sign-in and private repository creation |
 
 The server writes handled validation and upstream errors to events.jsonl, ignored by Git. Each entry contains Unix time, a bounded event name and exception class. Prompts, case IDs and payloads are omitted. The client shows feed failures inline. Check the timestamp and the corresponding source URL before retrying a refresh. Preserve the last successful snapshot and record a new row here when changing behavior.
