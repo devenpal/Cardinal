@@ -1,0 +1,2 @@
+# Original Crime Scraper · 2023
+[Source and original PDF](https://github.com/devenpal/WebScraping/tree/e931e9ef1a5e652b90b24a51c31a6648e3f6a429). This snapshot preserves the original logic and old requirements for comparison. Only three hardcoded credential assignments were changed to read GOOGLE_MAPS_API_KEY. Do not install this legacy environment as a prerequisite. The original Lab6Code and local driver assumptions are external. No credentials are needed for the current dashboard.
