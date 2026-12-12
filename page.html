@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Cardinal · USC neighborhood observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;background:#f6f5f1;color:#272329}header{background:#471123;color:white}header div,main{max-width:1280px;margin:auto;padding:18px 4%}
+.row,header div,nav{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header b{letter-spacing:3px;font-size:18px}header b:before{content:'✦';color:#ffc868;margin-right:10px}
+small,.kicker{font:12px/1.5 monospace;letter-spacing:.04em}.kicker{color:#85233c;text-transform:uppercase}
+h1,h2,p{margin:0 0 10px}h1{font:normal clamp(30px,4vw,52px)/1.1 Georgia;letter-spacing:-1.2px;margin-top:6px}
+h2{font-size:19px}p,footer{color:#625c60}a{color:#821936}button,select,input{font:inherit;background:white;border:1px solid #dcd6d4;color:inherit;padding:9px 13px;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover,a:hover,button.active{background:#701930;color:white}button:focus-visible,select:focus-visible{outline:3px solid #c68622}
+nav{justify-content:flex-start;margin:18px 0}nav button{border:0;background:transparent}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;gap:16px;margin:14px 0}
+.card,article{background:white;border:1px solid #e3ded9;border-radius:14px;padding:20px;min-width:0;margin-bottom:12px}
+.map{position:relative;overflow:hidden;background:#e9e6db;border-radius:10px;margin:12px 0;isolation:isolate}
+#scene{width:100%;display:block;touch-action:none;aspect-ratio:1/1;cursor:grab}
+.tile{cursor:pointer}.tile:hover rect,.tile:focus rect{stroke:#2e1222;stroke-width:3}
+#zoom{position:absolute;right:9px;top:9px;display:grid;gap:4px}#zoom button{font-size:20px;padding:5px 12px}
+#tip{position:absolute;left:9px;bottom:9px;background:white;padding:5px 9px;border-radius:5px;font-size:12px}
+#years{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#years button{padding:8px 2px;font-size:14px}
+#years b{display:block;font-size:18px}#total{font:46px Georgia;color:#751634}
+.bar{background:#efeae6;height:8px;border-radius:4px;margin:5px 0 12px;overflow:hidden}.bar i{display:block;background:#912743;height:100%}
+hr{border:0;border-top:1px solid #ece7e4;margin:17px 0}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:9px 5px;border-bottom:1px solid #eee}
+.note{background:#fff1d6;padding:12px;border-radius:8px;font-size:14px;color:#594628;margin:12px 0}
+footer{font-size:13px;padding:18px 0}input{flex:1;min-width:0;cursor:text}
+@media(max-width:800px){.grid{display:block}.card,article{padding:13px}nav{gap:3px}nav button{padding:8px}main{padding:14px 3%}#years b{font-size:16px}table{font-size:13px}}
+</style>
+<header><div><b>CARDINAL</b><small>LOS ANGELES &nbsp; / &nbsp; UNIVERSITY PARK</small></div></header>
+<main><div class="row"><div><div class=kicker>Campus safety · Independent research</div><h1>Five miles around USC</h1></div><a href="https://dps.usc.edu/alerts/">Official USC alerts ↗</a></div>
+<p id=stamp></p><nav id=nav></nav>
+<div id=home><div class=row><div class=row><select aria-label="Offense" id=type></select><select aria-label="Reporting system" id=feed></select></div><button id=clear>All five miles</button></div>
+<div class=grid><div class=card>
+<div class=row><b id=where>University Park Campus</b><small>↑ N · 1 MI² GRID</small></div>
+<div class=map><svg id=scene viewBox="0 0 600 600" aria-label="Crime reports within five miles of USC"></svg>
+<div id=zoom><button aria-label="Zoom in" id=plus>+</button><button aria-label="Zoom out" id=minus>−</button><button aria-label="Reset view" id=reset>⌂</button></div><div id=tip>Click a cell · Drag to pan</div></div>
+<div class=row><small id=legend></small><label><input type=checkbox id=streets> Street layer</label></div>
+<small>Approximate grid · Edge cells clipped · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
+</div><div class=card>
+<div class=kicker id=period></div><div id=total></div><p id=unit></p><div id=years></div><div id=warning class=note></div>
+<h2>Offense breakdown</h2><div id=breakdown></div><hr><div id=recent></div></div></div>
+<div class=card id=monthly></div></div>
+<div id=other hidden></div>
+<footer>Independent project · No USC affiliation · Reports may change. This is not an emergency notification service. For immediate danger call 911 or <a href="tel:+12137404321">USC DPS at 213-740-4321</a>. <a href="https://dps.usc.edu/alerts/log/">Daily crime and fire log ↗</a></footer></main>
+<script>
+const data=@campus@, evidence=@evidence@, policy=@policy@, metrics=@metrics@
+@code@
+</script></html>
