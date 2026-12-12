@@ -17,3 +17,6 @@ The server writes handled validation and upstream errors to events.jsonl, ignore
 
 ### Historical archive access · 2026-12-12
 The direct Times archive request returned HTTP 403. The public archive and individual article pages were readable through search. Used a manually reviewed sample with explicit source links and kept automatic Times ingestion disabled in the dashboard.
+
+### Section history · 2026-12-12
+Tab changes originally replaced content without a history entry. Added section navigation and regression tests. A preview substitution initially affected a function declaration. Scoped the substitution to the initialization call and verified both builds.

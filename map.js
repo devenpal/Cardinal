@@ -89,8 +89,10 @@ tiles.onpointercancel=()=>drag=null
 tiles.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e.target.closest('.tile'))}}
 function tab(label,fn){
  let b=document.createElement('button');b.textContent=label
- b.onclick=()=>{for(let t of $('nav').children){t.className='';t.removeAttribute('aria-current')}b.className='active';b.setAttribute('aria-current','page');$('home').hidden=!!fn;$('other').hidden=!fn;if(fn)$('other').innerHTML=fn();else draw()}
+ const key=label.toLowerCase().replaceAll(' ','-')
+ sections.set(key,{button:b,fn})
+ b.onclick=()=>navigate(key)
  $('nav').append(b);return b
 }
-window.addEventListener('resize',draw)
+window.addEventListener('resize',()=>{if(activeSection==='map')transform()})
 const mapTab=tab('Map')

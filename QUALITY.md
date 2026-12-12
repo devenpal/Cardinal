@@ -46,3 +46,7 @@ For browser tests install websockets with its sync API. Open the local dashboard
 ## Homicides tab · December 12, 2026
 
 Run `python tests/homicide_ui.py` after building, with Playwright and Chromium installed. Set CHROMIUM_PATH if using a system executable. Passed at widths 320, 390, 768, 860 and 1250. Checked pagination, all three status filters, source link counts, horizontal fit, square navigation and all five chart-to-map totals. All 16 city links returned one matching occurrence date at retrieval. The nine archive pages were reviewed separately. These checks verify the implementation, not the truth of proposed links.
+
+## Navigation audit · 2026-12-12
+
+Run `python tests/navigation_ui.py` with the same Playwright setup. Passed at 320, 390, 768, 860 and 1250 px. Covered seven section routes, browser Back and Forward, the return from a homicide map square, pagination, an open review record, map settings, Ask cross-links and a simulated new-tab launch. The 50 unique HTTPS destinations sampled separately included the default year and feed queries. Forty returned HTTP 200. Ten LA Times destinations returned 403 to direct automated retrieval but were readable via web search. A successful HTTP response cannot guarantee future availability. The phone URI was checked without dialing.

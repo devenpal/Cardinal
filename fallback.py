@@ -20,5 +20,4 @@ def embed(page):
     block=f"""<article id="snapshot"><a style="display:block;background:#701930;color:white;padding:12px;border-radius:8px;text-align:center" href="https://cardinal-usc.devenpanchal-s.chatgpt.site/">Open interactive map in browser</a>
     <p>Read-only preview · {sum(counts.values()):,} selected LAPD rows in 2026 through {max(r[6] for r in data['grid'])}.</p>{svg}
     <p>Five miles around campus · Darker cells have more reported offenses. Open the link for filters, zoom and reports.</p></article>"""
-    return page.replace('<p id=stamp>',block+'<p id=stamp>').replace('<div id=home>','<div id=home hidden>').replace('mapTab.click()',"""mapTab.click()
-$('snapshot').hidden=true""")
+    return page.replace('<p id=stamp>',block+'<p id=stamp>').replace('<div id=home>','<div id=home hidden>').replace('\ninitNavigation()','\nif($("snapshot"))$("snapshot").hidden=true;\ninitNavigation()')

@@ -32,10 +32,10 @@ click('#years button:nth-child(2)')
 assert js('year===2024 && feed==="NIBRS"')
 assert js("""$('feed').value='Legacy';$('feed').onchange();sum(rows(year,feed))===13381""")
 assert js("""$('type').value='1';$('type').onchange();$('unit').textContent.includes('Robbery')""")
-for i in range(2,7):
+for i in range(2,8):
     click('#nav button:nth-child(%d)'%i)
     assert js('!$("other").hidden && $("other").innerText.length>40 && document.body.scrollWidth<=innerWidth')
-click('#nav button:nth-child(5)')
+click('#nav button:nth-child(6)')
 js("""$('question').value='which judge';$('question').form.requestSubmit()""")
 assert js("""$('answer').innerText.includes('reconviction')""")
 click('#nav button')

@@ -10,7 +10,7 @@ def render():
         p=Path(f'data/{name}.json')
         obj=json.loads(read(p)) if p.exists() else None
         page=page.replace('@'+name+'@', json.dumps(obj,separators=(',',':')).replace('<','\\u003c'))
-    return page.replace('@code@',read('map.js')+'\n'+(read('desk.js') if Path('desk.js').exists() else ''))
+    return page.replace('@code@',read('navigation.js')+'\n'+read('map.js')+'\n'+(read('desk.js') if Path('desk.js').exists() else ''))
 
 if __name__=='__main__':
     Path('Cardinal.html').write_text(embed(render()),encoding='utf8')

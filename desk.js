@@ -9,7 +9,7 @@ function alerts(){
 }
 function audit(){
  let table=''
- for(let f of ['Legacy','NIBRS'])for(let y of years){
+ for(let y of years)for(let f of ['Legacy','NIBRS']){
   let n=sum(data.grid.filter(r=>r[0]===f&&r[1]===y))
   let m=data.months.filter(r=>r[0]===f&&r[1].startsWith(String(y))).reduce((s,r)=>s+r[2],0)
   if(n||m)table+='<tr><td>'+y+' '+f+'</td><td>'+fmt(n)+'</td><td>'+fmt(m)+'</td><td>'+(n===m?'Pass':'Check')+'</td></tr>'
@@ -54,19 +54,19 @@ function reply(label){
  const group=selected(rows(year,feed))
  const scope=year+' '+feed+' · '+(cell?'cell '+cell.join(','):'five miles')+' · '+names[kind]
  const facts=names.slice(1).map((name,i)=>[name,sum(group.filter(r=>codes[r[4]]===i+1))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])
- const source='<p>Source · LAPD '+feed+' grid, retrieved '+data.asof+'. See Verification for queries.</p>'
+ const source='<p>Source · LAPD '+feed+' grid, retrieved '+data.asof+'. <a href="#verification">See Verification for queries.</a></p>'
  if(label==='summary')return '<h2>'+scope+'</h2>'+fmt(sum(group))+' reported rows. '+source
  if(label==='breakdown')return '<h2>'+scope+'</h2>'+facts.map(([n,c])=>bar(n,c,sum(group))).join('')+source
  if(label==='campus')return alerts()
  if(label==='policy')return policies()
- if(label==='limitations')return 'These reports do not establish who committed an offense, future safety, judge effects or reconviction. See Policy for the evidence needed.'
+ if(label==='limitations')return 'These reports do not establish who committed an offense, future safety, judge effects or reconviction. <a href="#policy">See Policy for the evidence needed.</a>'
  return 'I can summarize your map selection, show a category breakdown, retrieve annual campus statistics or explain policy proposals.'
 }
 async function ask(e){
  e.preventDefault()
  const q=$('question').value,box=$('answer')
  let mode='Local rules',label=fallback(q)
- if(/202[0-9]/.test(q)&&!q.includes(String(year))&&!/campus|clery/i.test(q)){box.textContent='Select the requested year on the map first.';return}
+ if(/202[0-9]/.test(q)&&!q.includes(String(year))&&!/campus|clery/i.test(q)){box.innerHTML='Select the requested year on the <a href="#map">map</a> first.' ;return}
  if(local&&label!=='limitations'){
   try{let a=await post('/ask',{q});if(a.intent!=='offline'){mode='Local LLM · intent only';label=a.intent}}catch(err){mode='Model unavailable · local rules'}
  }
@@ -78,12 +78,13 @@ function assistant(){
 tab('Ask',assistant)
 if(metrics)tab('Tests',()=>'<article><h2>Quality report</h2><p>Local test run · '+metrics.date+'</p>'+metrics.checks.map(([k,n,m])=>bar(k+' · '+n+' / '+m,n,m)).join('')+'<hr>'+metrics.notes.map(t=>'<p>'+esc(t)+'</p>').join('')+'</article>')
 function homicideMap(y,f,x=null,z=null){
+ navigate('map',()=>{
  kind=5;$('type').value='5';year=y;feed=f;cell=x===null?null:[x,z]
  dx=dy=0;scale=cell?1.5:1
  if(cell){dx=-(x+.5)*54*scale;dy=(z+.5)*54*scale}
  $('streets').checked=true
- mapTab.click()
- $('years').scrollIntoView({block:'start'})
+ })
+ $('returnReview').scrollIntoView({block:'start'})
 }
 function homicideView(){
  const series=[[2023,'Legacy'],[2024,'Legacy'],[2024,'NIBRS'],[2025,'NIBRS'],[2026,'NIBRS']].map(([y,f])=>[y,f,sum(data.grid.filter(r=>r[0]===f&&r[1]===y&&codes[r[4]]===5))])
@@ -100,10 +101,10 @@ function homicideView(){
  <p>These scores describe evidence, not probabilities. Even four points cannot confirm identity. The newspaper sample is selective. Unpaired rows do not establish omissions.</p>
  <a href="https://github.com/devenpal/Cardinal/blob/main/METHODOLOGY.md#homicide-comparison">Read the method</a></article></div>
  <article><div class="row"><h2>Compare individual records</h2><select id="hFilter" aria-label="Filter homicide comparison" onchange="hList()"><option value="">All records</option><option value="Strong">Strong candidates</option><option value="Review">Needs review</option><option value="Unpaired">Unpaired</option></select></div>
- <p>Open a row to inspect the source records or locate the LAPD grid square. The sample stays fixed when map filters change.</p>
+ <p>Newest first. Open a row to inspect the source records or locate the LAPD grid square. The sample stays fixed when map filters change.</p>
  <div id="hRecords">${hRows('',0)}</div></article>`
 }
-function hList(start=0){$('hRecords').innerHTML=hRows($('hFilter').value,start)}
+function hList(start=0){$('hRecords').dataset.start=start;$('hRecords').innerHTML=hRows($('hFilter').value,start)}
 function hRows(filter,start){
  const list=homicide.filter(r=>!filter||filter===r.status)
  const slice=list.slice(start,start+10)
@@ -117,11 +118,11 @@ function hRows(filter,start){
 }
 if(homicide)tab('Homicides',homicideView)
 if(local){
- let b=document.createElement('button');b.textContent='Refresh LAPD'
+ let b=document.createElement('button');b.id='refresh';b.textContent='Refresh LAPD'
  b.onclick=async()=>{b.disabled=true;b.textContent='Refreshing…';try{await post('/refresh',{});location.reload()}catch(e){b.textContent='Refresh failed · retry';b.disabled=false}}
  $('nav').append(b)
 }
-mapTab.click()
+initNavigation()
 function cityURL(){
  const u=new URL(data.urls[feed==='Legacy'?0:2]),p=u.searchParams
  const [,lat,lon,code]=p.get('$group').split(',')

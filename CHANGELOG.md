@@ -22,3 +22,6 @@ Paired the video and official alert links, added a play icon and separated the d
 
 ## Homicides · 2026-12-12
 Added a seventh tab with a year chart, source comparisons, field scores, review filters, ten-row pages and links into the map. The original one-minute video covers the initial six tabs.
+
+## Return navigation · 2026-12-12
+Grouped Homicides with the evidence sections, sorted the verification table by year and added section links. Browser history retains map selections and open comparison records. External sources open separately. Draft questions remain in memory for this visit.

@@ -84,11 +84,14 @@ select{min-width:0;width:100%;padding:6px;font-size:14px}#stamp{font-size:13px}
 #hRecords ul{padding-left:20px}
 #hRecords li{margin:4px 0}
 @media(max-width:850px){#nav{grid-template-columns:repeat(3,minmax(0,1fr))}#nav button:nth-child(7){grid-column:1/-1}}
+#returnReview{margin-bottom:12px;color:#681831;border-color:#bca9ad;font-weight:bold}
+#returnReview:hover{color:white}
+#nav{scroll-margin-top:8px}
 </style>
 <header><div><b>CARDINAL</b><small>LOS ANGELES &nbsp; / &nbsp; UNIVERSITY PARK</small></div></header>
 <main><div class="row intro"><div><div class=kicker>Campus safety · Independent research</div><h1>Five miles around USC</h1></div><div class="actions"><a id="demo" aria-label="Watch the one-minute demo" href="https://cardinal-usc.devenpanchal-s.chatgpt.site/Cardinal-Demo.mp4">Watch demo <span aria-hidden="true">1:00</span></a><a href="https://dps.usc.edu/category/alerts/timely-warnings/">Official USC alerts</a></div></div>
 <p id=stamp></p><nav id=nav aria-label="Dashboard sections"></nav>
-<div id=home><div class=row><div class=row><select aria-label="Offense" id=type></select><select aria-label="Reporting system" id=feed></select></div><button id=clear>Reset map</button></div>
+<div id=home><button id="returnReview" hidden>← Back to Homicides</button><div class=row><div class=row><select aria-label="Offense" id=type></select><select aria-label="Reporting system" id=feed></select></div><button id=clear>Reset map</button></div>
 <div id=years></div><div class=grid><div class=card>
 <div class=row><b id=where>University Park Campus</b><small>↑ N · 1 MI² GRID</small></div>
 <div class=map><div style="position:relative"><svg id=scene viewBox="0 0 600 600" aria-label="Crime reports within five miles of USC">@roads@<g id="overlay"></g></svg><div id="radiusTag">5 mi radius</div><div id="measure"><span id="scaleText">1 mi</span><i id="scaleBar"></i></div></div>
