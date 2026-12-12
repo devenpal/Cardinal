@@ -32,11 +32,17 @@ footer{font-size:13px;padding:18px 0}input{flex:1;min-width:0;cursor:text}
 #scene{background:radial-gradient(circle,#faf7e9,#e2dfd1)}
 #scene text{font-family:Arial,sans-serif}
 #scene .landmark{font-size:17px;paint-order:stroke;stroke:white;stroke-width:4px;fill:#311a24;font-weight:bold;pointer-events:none}
-#nav{margin:10px 0}
-#nav button{font-size:14px;min-height:44px}
+#nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:14px 0 16px}
+#nav button{min-height:44px;min-width:0;padding:8px 3px;border:1px solid #bca9ad;border-radius:9px;background:#fff;color:#501b2b;font:600 14px/1.2 Arial,sans-serif}
+#nav button.active{background:#701930;color:#fff;border-color:#701930}
+#nav button:focus-visible{outline-offset:2px}
+#nav button:nth-child(7){grid-column:1/-1}
+@media(hover:hover){#nav button:not(.active):hover{background:#faecef;border-color:#701930}}
+@media(max-width:355px){nav#nav button{font-size:13px;padding:5px 1px}}
+
 #where{font-size:16px}
 a{text-underline-offset:3px}
-@media(max-width:640px){#nav{display:grid;grid-template-columns:repeat(3,1fr)}#nav button{padding:5px;font-size:14px}#nav button:last-child:nth-child(7){grid-column:1/-1}
+@media(max-width:640px){#nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #clear{display:none}#home>.row>.row{display:grid;grid-template-columns:1.5fr 1fr;width:100%}
 select{min-width:0;width:100%;padding:6px;font-size:14px}#stamp{font-size:13px}
 #scene .landmark{font-size:22px}#years{gap:4px}header div{padding:11px}header small{font-size:10px}
@@ -57,7 +63,7 @@ select{min-width:0;width:100%;padding:6px;font-size:14px}#stamp{font-size:13px}
 </style>
 <header><div><b>CARDINAL</b><small>LOS ANGELES &nbsp; / &nbsp; UNIVERSITY PARK</small></div></header>
 <main><div class="row"><div><div class=kicker>Campus safety · Independent research</div><h1>Five miles around USC</h1></div><div class="row"><a href="https://cardinal-usc.devenpanchal-s.chatgpt.site/Cardinal-Demo.mp4" style="background:#681831;color:white;padding:10px 14px;text-decoration:none;border-radius:8px">Watch 45s demo</a><a href="https://dps.usc.edu/category/alerts/timely-warnings/">Official USC alerts</a></div></div>
-<p id=stamp></p><nav id=nav></nav>
+<p id=stamp></p><nav id=nav aria-label="Dashboard sections"></nav>
 <div id=home><div class=row><div class=row><select aria-label="Offense" id=type></select><select aria-label="Reporting system" id=feed></select></div><button id=clear>Reset map</button></div>
 <div id=years></div><div class=grid><div class=card>
 <div class=row><b id=where>University Park Campus</b><small>↑ N · 1 MI² GRID</small></div>
