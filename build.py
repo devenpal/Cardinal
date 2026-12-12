@@ -1,3 +1,4 @@
+from fallback import embed
 from pathlib import Path
 import json
 
@@ -12,4 +13,4 @@ def render():
     return page.replace('@code@',read('map.js')+'\n'+(read('desk.js') if Path('desk.js').exists() else ''))
 
 if __name__=='__main__':
-    Path('Cardinal.html').write_text(render(),encoding='utf8')
+    Path('Cardinal.html').write_text(embed(render()),encoding='utf8')
