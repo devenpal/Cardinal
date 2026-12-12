@@ -10,3 +10,6 @@ Added four proposed pilots, court evidence requirements and optional cohort anal
 Consolidated all milestones on main. Moved years above the map, limited details to 10, added optional street tiles, a data refresh endpoint, source links, bounded question routing, quality metrics and responsive navigation. Zoom reveals individual cell counts. The default keeps only neighborhood names and the campus anchor. Milestone letters describe history only.
 ## Street map · 2026-12-12
 Embedded city street and freeway geometry. Replaced optional map tiles with a toggle for the crime overlay. Kept the iOS preview readable without scripts.
+
+## Boundary and walkthrough
+A dashed line marks the five-mile study radius. A separate outline marks the selected one-mile cell, clipped at the outer edge. The distance scale updates when zooming. The study circle represents the research area, not USC jurisdiction. Added a narrated screen recording.
