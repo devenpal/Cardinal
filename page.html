@@ -36,7 +36,7 @@ footer{font-size:13px;padding:18px 0}input{flex:1;min-width:0;cursor:text}
 #nav button{min-height:44px;min-width:0;padding:8px 3px;border:1px solid #bca9ad;border-radius:9px;background:#fff;color:#501b2b;font:600 14px/1.2 Arial,sans-serif}
 #nav button.active{background:#701930;color:#fff;border-color:#701930}
 #nav button:focus-visible{outline-offset:2px}
-#nav button:nth-child(7){grid-column:1/-1}
+#nav button:nth-child(8){grid-column:1/-1}
 @media(hover:hover){#nav button:not(.active):hover{background:#faecef;border-color:#701930}}
 @media(max-width:355px){nav#nav button{font-size:13px;padding:5px 1px}}
 
@@ -70,6 +70,20 @@ select{min-width:0;width:100%;padding:6px;font-size:14px}#stamp{font-size:13px}
 @media(max-width:800px){.actions{width:100%;grid-template-columns:1.1fr 1fr;margin-top:0}.actions a{padding:9px 4px}.intro{gap:4px}}
 @media(max-width:355px){.actions a{font-size:13px;gap:5px}.actions{gap:6px}#demo span{padding-left:5px}}
 @media(max-width:309px){.actions{grid-template-columns:1fr}}
+#nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+#hScope{margin-bottom:14px}
+#hScope button,#hRecords button{color:#681831;background:white;border:1px solid #bca9ad;font-weight:600}
+#hScope button{text-align:left;width:100%;margin-top:6px}
+#hScope button:hover,#hRecords button:hover{background:#faf0ed}
+#hScope .bar{margin-bottom:0}
+#hRecords details{border-top:1px solid #dfd8d6;padding:12px 0}
+#hRecords summary{cursor:pointer;min-height:44px;padding:9px 0}
+#hRecords summary b{color:#701930}
+#hRecords a{display:inline-flex;align-items:center;min-height:44px}
+#hRecords .row{justify-content:flex-start;gap:16px}
+#hRecords ul{padding-left:20px}
+#hRecords li{margin:4px 0}
+@media(max-width:850px){#nav{grid-template-columns:repeat(3,minmax(0,1fr))}#nav button:nth-child(7){grid-column:1/-1}}
 </style>
 <header><div><b>CARDINAL</b><small>LOS ANGELES &nbsp; / &nbsp; UNIVERSITY PARK</small></div></header>
 <main><div class="row intro"><div><div class=kicker>Campus safety · Independent research</div><h1>Five miles around USC</h1></div><div class="actions"><a id="demo" aria-label="Watch the one-minute demo" href="https://cardinal-usc.devenpanchal-s.chatgpt.site/Cardinal-Demo.mp4">Watch demo <span aria-hidden="true">1:00</span></a><a href="https://dps.usc.edu/category/alerts/timely-warnings/">Official USC alerts</a></div></div>
@@ -88,6 +102,6 @@ select{min-width:0;width:100%;padding:6px;font-size:14px}#stamp{font-size:13px}
 <div id=other hidden></div>
 <footer>Independent project · No USC affiliation · Reports may change. This is not an emergency notification service. For immediate danger call 911 or <a href="tel:+12137404321">USC DPS at 213-740-4321</a>. <a href="https://dps.usc.edu/alerts/log/">Daily crime and fire log</a></footer></main>
 <script>
-const roadLabels=@labels@;const data=@campus@, evidence=@evidence@, policy=@policy@, metrics=@metrics@
+const roadLabels=@labels@;const data=@campus@, evidence=@evidence@, policy=@policy@, metrics=@metrics@, homicide=@homicide@
 @code@
 </script></html>

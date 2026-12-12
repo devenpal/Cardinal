@@ -77,6 +77,45 @@ function assistant(){
 }
 tab('Ask',assistant)
 if(metrics)tab('Tests',()=>'<article><h2>Quality report</h2><p>Local test run · '+metrics.date+'</p>'+metrics.checks.map(([k,n,m])=>bar(k+' · '+n+' / '+m,n,m)).join('')+'<hr>'+metrics.notes.map(t=>'<p>'+esc(t)+'</p>').join('')+'</article>')
+function homicideMap(y,f,x=null,z=null){
+ kind=5;$('type').value='5';year=y;feed=f;cell=x===null?null:[x,z]
+ dx=dy=0;scale=cell?1.5:1
+ if(cell){dx=-(x+.5)*54*scale;dy=(z+.5)*54*scale}
+ $('streets').checked=true
+ mapTab.click()
+ $('years').scrollIntoView({block:'start'})
+}
+function homicideView(){
+ const series=[[2023,'Legacy'],[2024,'Legacy'],[2024,'NIBRS'],[2025,'NIBRS'],[2026,'NIBRS']].map(([y,f])=>[y,f,sum(data.grid.filter(r=>r[0]===f&&r[1]===y&&codes[r[4]]===5))])
+ const peak=Math.max(...series.map(r=>r[2]))
+ const count=s=>homicide.filter(r=>r.status===s).length
+ return `<div class="grid" id="hScope"><article><div class="kicker">LAPD · Five miles around USC</div><h2>Homicide reports by year</h2>
+ <p>Select a bar to open the map for that year and reporting system.</p>
+ ${series.map(([y,f,n])=>`<button onclick="homicideMap(${y},'${f}')">${bar(y+' · '+f+([2024,2026].includes(y)?' · partial':''),n,peak)}</button>`).join('')}
+ <p class="note">The 2024 feeds overlap. Do not add them. The 2026 snapshot is incomplete.</p></article>
+ <article><div class="kicker">Historical sample · Nov 27 – Dec 29, 2023</div><h2>Where the sources agree</h2>
+ <p>We compared ${homicide.length} LAPD rows with nine selected adult entries from the <a href="https://homicide.latimes.com/">LA Times Homicide Report</a>. The archive ends in 2023.</p>
+ ${['Strong','Review','Unpaired'].map((s,i)=>bar(['All four checks agree','Needs review','No pair in this sample'][i],count(s),homicide.length)).join('')}
+ <p>We compare the date, street, hundred block and age. Each agreement earns one point. Missing information earns none.</p>
+ <p>These scores describe evidence, not probabilities. Even four points cannot confirm identity. The newspaper sample is selective. Unpaired rows do not establish omissions.</p>
+ <a href="https://github.com/devenpal/Cardinal/blob/main/METHODOLOGY.md#homicide-comparison">Read the method</a></article></div>
+ <article><div class="row"><h2>Compare individual records</h2><select id="hFilter" aria-label="Filter homicide comparison" onchange="hList()"><option value="">All records</option><option value="Strong">Strong candidates</option><option value="Review">Needs review</option><option value="Unpaired">Unpaired</option></select></div>
+ <p>Open a row to inspect the source records or locate the LAPD grid square. The sample stays fixed when map filters change.</p>
+ <div id="hRecords">${hRows('',0)}</div></article>`
+}
+function hList(start=0){$('hRecords').innerHTML=hRows($('hFilter').value,start)}
+function hRows(filter,start){
+ const list=homicide.filter(r=>!filter||filter===r.status)
+ const slice=list.slice(start,start+10)
+ return `<div class="row"><b aria-live="polite">${start+1}–${start+slice.length} of ${list.length}</b>${start?'<button onclick="hList(0)">Previous</button>':''}${list.length>start+10?'<button onclick="hList(10)">Next</button>':''}</div>`+
+ slice.map(r=>{
+ const paired=r.checks&&/^https:\/\/homicide\.latimes\.com\/post\/[a-z0-9-]+\/$/.test(r.url)
+ const score=paired?r.checks.filter(Boolean).length+' / 4':'No score'
+ const checks=paired?'<ul>'+r.checks.map((ok,i)=>'<li>'+['Occurrence and death date','Street name','Hundred block','Age'][i]+' · '+(ok===null?'Unavailable in one or both records':ok?'Agrees':'Differs')+'</li>').join('')+'</ul>':'<p>No selected article agreed on both date and street. An incident and a death can occur on different days.</p>'
+ return `<details><summary>${esc(r.date)} · <b>${esc(r.status)} · ${score}</b></summary>${checks}<div class="row"><a href="https://data.lacity.org/resource/2nrs-mtv8.json?dr_no=${encodeURIComponent(r.dr)}">LAPD record ↗</a>${paired?'<a href="'+esc(r.url)+'">LA Times article ↗</a>':''}<button onclick="homicideMap(2023,'Legacy',${Number(r.x)},${Number(r.y)})">View square</button></div></details>`
+ }).join('')
+}
+if(homicide)tab('Homicides',homicideView)
 if(local){
  let b=document.createElement('button');b.textContent='Refresh LAPD'
  b.onclick=async()=>{b.disabled=true;b.textContent='Refreshing…';try{await post('/refresh',{});location.reload()}catch(e){b.textContent='Refresh failed · retry';b.disabled=false}}

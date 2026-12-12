@@ -14,3 +14,6 @@
 | GitHub creation unavailable via connector | Created isolated local Git history and portable bundle | Resolved via GitHub sign-in and private repository creation |
 
 The server writes handled validation and upstream errors to events.jsonl, ignored by Git. Each entry contains Unix time, a bounded event name and exception class. Prompts, case IDs and payloads are omitted. The client shows feed failures inline. Check the timestamp and the corresponding source URL before retrying a refresh. Preserve the last successful snapshot and record a new row here when changing behavior.
+
+### Historical archive access · 2026-12-12
+The direct Times archive request returned HTTP 403. The public archive and individual article pages were readable through search. Used a manually reviewed sample with explicit source links and kept automatic Times ingestion disabled in the dashboard.

@@ -4,6 +4,10 @@ A single, evolving campus safety research app by Deven Panchal. It builds on [Cr
 
 [One-page PDF](Cardinal-Brief.pdf) · [Watch the 60-second demo](Cardinal-Demo.mp4) · [Open private dashboard](https://cardinal-usc.devenpanchal-s.chatgpt.site/) · [Evidence and methods](METHODOLOGY.md)
 
+## Homicide analysis
+
+Open **Homicides** to compare annual LAPD totals, then select a bar to explore the map. The fixed [historical comparison](METHODOLOGY.md#homicide-comparison) covers 16 LAPD rows and nine selected LA Times entries in late 2023. Six candidates agree on four fields, three need review and seven rows have no pair in the sample. Open any row for evidence and its grid square. These are tentative links. The video covers the original six tabs.
+
 ## What the data shows
 
 USC recorded **84 fewer on-campus motor vehicle theft reports** in 2025 than in 2024, a 30.2% decline. The [annual report](https://dps.usc.edu/wp-content/uploads/2026/09/2026-Annual-Security-and-Fire-Safety-Report.pdf) includes some scooters and bikes. It cannot explain the decline. The broader [LAPD series](https://data.lacity.org/d/k7nn-b2ep) counts offense rows across a five-mile radius. Adding the two series could double count events.
@@ -15,7 +19,7 @@ USC recorded **84 fewer on-campus motor vehicle theft reports** in 2025 than in 
 | Area | Implemented | Limit |
 | --- | --- | --- |
 | Explore | Street layer, zoom, radius, square selection, annual filters, monthly chart and up to ten detail rows | Five categories. Partial 2024 feeds and incomplete 2026. |
-| Verify | Six reconciled city totals, linked USC warnings, daily log and Clery figures | One USC warning matched a log entry. No incident-level USC to LAPD verification. |
+| Verify | Six reconciled city totals, linked USC warnings, daily log and Clery figures | One USC warning matched a log entry. No incident-level USC to LAPD verification. The separate Times comparison is exploratory. |
 | Evaluate policy | Four pilot proposals and [reconviction cohort code](cohorts.py) | No linked judge, sentence and follow-up records. No causal finding about sentencing. |
 | Ask | Selection-aware answers and optional local model routing | Hosted app uses rules and a dated snapshot. Local model tests used mocks. Refresh requires the Python service. |
 | Test | [Browser, pipeline, defensive and synthetic linkage checks](QUALITY.md) | No independent penetration test or live-model red-team evaluation. Viewport tests do not establish physical device coverage. |

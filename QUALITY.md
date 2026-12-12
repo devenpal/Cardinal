@@ -2,7 +2,7 @@
 
 | Check | Result | Scope |
 |---|---:|---|
-| Python | 25/25 | 11 baseline, 6 campus, 8 defensive methods |
+| Python | 29/29 | 11 baseline, 6 campus, 8 defensive methods, 4 homicide checks |
 | Browser | 80/80 | 20 assertions at each of four widths |
 | Monthly vs spatial totals | 6/6 | Same-source reconciliation |
 | Intent examples | 11/11 | Local rules, included in browser checks |
@@ -42,3 +42,7 @@ python server.py
 ```
 
 For browser tests install websockets with its sync API. Open the local dashboard in a dedicated single-tab Chromium test instance with local CDP on 9331, no CARDINAL_MODEL, and set window content width to the test width. Run WIDTH=390 python tests/ui.py and repeat for 320, 768 and 1250. Test only the local app. The simulated linkage benchmark uses a separate random seed and different street names but shared assumptions. No real-world accuracy claim is made.
+
+## Homicides tab · December 12, 2026
+
+Run `python tests/homicide_ui.py` after building, with Playwright and Chromium installed. Set CHROMIUM_PATH if using a system executable. Passed at widths 320, 390, 768, 860 and 1250. Checked pagination, all three status filters, source link counts, horizontal fit, square navigation and all five chart-to-map totals. All 16 city links returned one matching occurrence date at retrieval. The nine archive pages were reviewed separately. These checks verify the implementation, not the truth of proposed links.

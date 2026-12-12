@@ -1,0 +1,177 @@
+[
+  {
+    "date": "2023-12-26",
+    "x": 2,
+    "y": 1,
+    "dr": "230127228",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-12-23",
+    "x": 2,
+    "y": 1,
+    "dr": "230127049",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-12-22",
+    "x": 0,
+    "y": -5,
+    "dr": "231821151",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-12-19",
+    "x": -4,
+    "y": -1,
+    "dr": "230301113",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-12-17",
+    "x": 1,
+    "y": 0,
+    "dr": "231322151",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-12-12",
+    "x": 0,
+    "y": 0,
+    "dr": "231321953",
+    "status": "Review",
+    "checks": [
+      true,
+      true,
+      null,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/jalil-sosai-illera/"
+  },
+  {
+    "date": "2023-12-10",
+    "x": -1,
+    "y": -4,
+    "dr": "231224673",
+    "status": "Strong",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/christopher-watson/"
+  },
+  {
+    "date": "2023-12-03",
+    "x": 1,
+    "y": 0,
+    "dr": "231321523",
+    "status": "Review",
+    "checks": [
+      true,
+      true,
+      null,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/daniel-michael-morales/"
+  },
+  {
+    "date": "2023-12-03",
+    "x": -1,
+    "y": -5,
+    "dr": "231224225",
+    "status": "Strong",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/marquette-deon-scott/"
+  },
+  {
+    "date": "2023-12-02",
+    "x": 0,
+    "y": 3,
+    "dr": "230221985",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-11-30",
+    "x": -1,
+    "y": -3,
+    "dr": "231224038",
+    "status": "Review",
+    "checks": [
+      true,
+      true,
+      null,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/obet-jonathan-garcia/"
+  },
+  {
+    "date": "2023-11-29",
+    "x": 3,
+    "y": 3,
+    "dr": "230414843",
+    "status": "Unpaired"
+  },
+  {
+    "date": "2023-11-28",
+    "x": -1,
+    "y": 1,
+    "dr": "232018464",
+    "status": "Strong",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/spencer-padilla/"
+  },
+  {
+    "date": "2023-11-28",
+    "x": 1,
+    "y": 1,
+    "dr": "230125104",
+    "status": "Strong",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/sidney-barrett-morris/"
+  },
+  {
+    "date": "2023-11-27",
+    "x": -5,
+    "y": 2,
+    "dr": "230717725",
+    "status": "Strong",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/michael-benjamin-latt/"
+  },
+  {
+    "date": "2023-11-27",
+    "x": 2,
+    "y": 1,
+    "dr": "230124944",
+    "status": "Strong",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "url": "https://homicide.latimes.com/post/mark-steven-diggs/"
+  }
+]

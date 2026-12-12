@@ -19,3 +19,6 @@ Outlined all six navigation buttons. Replaced the original clip with a one-minut
 
 ## Header controls · 2026-12-12
 Paired the video and official alert links, added a play icon and separated the duration. Verified alignment and click targets at 12 widths from 320 to 1440 pixels. Updated the walkthrough to match.
+
+## Homicides · 2026-12-12
+Added a seventh tab with a year chart, source comparisons, field scores, review filters, ten-row pages and links into the map. The original one-minute video covers the initial six tabs.
