@@ -20,3 +20,5 @@ function audit(){
 }
 tab('USC alerts',alerts)
 tab('Verification',audit)
+function policies(){return '<p>Proposed pilots · No causal effect established. <a href="'+evidence.annual+'">USC evidence</a> · <a href="https://www.cdcr.ca.gov/research/recidivism-reports/reports/">CDCR outcome definition</a></p><div class=grid>'+policy.map(([title,fact,action])=>'<article><h2>'+title+'</h2><p>'+fact+'</p><div class=kicker>Proposed action</div>'+action+'</article>').join('')+'</div>'}
+tab('Policy',policies)

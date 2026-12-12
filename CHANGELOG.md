@@ -4,3 +4,5 @@ Imported the identifier-minimizing extraction and synthetic pair review pipeline
 Added University Park grid, zoom, pan, selection, annual and monthly summaries. Render locally with python build.py. Count offense rows from one system at a time.
 ## C · v0.3.0 · 2026-12-12
 Triangulated USC warnings, a rolling log, Clery statistics and two LAPD datasets. Compared grouped totals. Kept unresolved records visible.
+## D · v0.4.0 · 2026-12-12
+Added four proposed pilots, court evidence requirements and optional cohort analysis. No judge-level conclusions.
