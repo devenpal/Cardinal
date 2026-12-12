@@ -48,3 +48,12 @@ assert js("""['judge','safest','suspect','predict guilt','repeat offender','sent
 assert js("""['count','campus','policy','breakdown','unrelated'].map(fallback).join(',')==='summary,campus,policy,breakdown,unknown'""")
 assert js("""(async()=>{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:'how many'})});return (await r.json()).intent==='offline'})()""")
 print('Additional checks passed')
+
+assert js("""(()=>{
+ const [demo,alerts]=document.querySelectorAll('.actions a')
+ const a=demo.getBoundingClientRect(), b=alerts.getBoundingClientRect()
+ return a.height>=44 && a.height===b.height && (innerWidth<310 || (a.y===b.y && a.right<b.left))
+  && b.right<=innerWidth && demo.href.endsWith('/Cardinal-Demo.mp4')
+  && document.querySelector('#stamp').getBoundingClientRect().top>=b.bottom+10
+})()""")
+print('Demo and alert button layout passed')

@@ -16,3 +16,6 @@ A dashed line marks the five-mile study radius. A separate outline marks the sel
 
 ## Guided tour · 2026-12-12
 Outlined all six navigation buttons. Replaced the original clip with a one-minute tour covering zoom in and out, the selected square, report details, year filtering, alerts, verification, policy, questions and quality checks.
+
+## Header controls · 2026-12-12
+Paired the video and official alert links, added a play icon and separated the duration. Verified alignment and click targets at 12 widths from 320 to 1440 pixels. Updated the walkthrough to match.
