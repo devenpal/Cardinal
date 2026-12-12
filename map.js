@@ -35,6 +35,7 @@ function transform(){
 function draw(){
  const all=rows(year,feed),a=selected(all),counts={}
  for(const r of all){let k=r[2]+','+r[3];counts[k]=(counts[k]||0)+r[5]}
+ const compact=scale<1.5
  const peak=Math.max(1,...Object.values(counts))
  $('stamp').textContent='Snapshot '+data.asof+'  /  Latest selected-feed occurrence '+data.grid.filter(r=>r[0]===feed&&r[1]===year).map(r=>r[6]).sort().pop()+' · Publication may lag.'
  $('feed').innerHTML=(year===2024?['Legacy','NIBRS']:[system(year)]).map(f=>'<option '+(f===feed?'selected':'')+'>'+f+'</option>').join('')
@@ -53,14 +54,18 @@ function draw(){
   let left=300+x*54,top=246-y*54,tx=left+27,ty=top+27
   const d=Math.hypot(tx-300,ty-300)
   if(d>248){tx=300+(tx-300)*248/d;ty=300+(ty-300)*248/d}
-  s+='<g class="tile" tabindex="0" role="button" aria-label="Cell '+x+','+y+' · '+n+' rows" data-x="'+x+'" data-y="'+y+'"><rect x="'+left+'" y="'+top+'" width="54" height="54" fill="'+color+'" fill-opacity="'+($('streets').checked?.50:.95)+'" stroke="'+(cell&&inside(x,y)?'#111':'#fff')+'" stroke-width="'+(cell&&inside(x,y)?4:1)+'"/><text pointer-events="none" x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="'+(t>=.6&&!$('streets').checked?'white':'#331423')+'">'+n+'</text></g>'
+  s+='<g class="tile" tabindex="0" role="button" aria-label="Cell '+x+','+y+' · '+n+' rows" data-x="'+x+'" data-y="'+y+'"><rect x="'+left+'" y="'+top+'" width="54" height="54" fill="'+color+'" fill-opacity="'+($('streets').checked?.50:.95)+'" stroke="'+(cell&&inside(x,y)?'#111':'#fff')+'" stroke-width="'+(cell&&inside(x,y)?4:1)+'"/><text pointer-events="none" x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="'+(t>=.6&&!$('streets').checked?'white':'#331423')+'">'+(compact||d>268?'':n)+'</text></g>'
  }
- tiles.innerHTML=s+'</g><circle cx="300" cy="300" r="270" stroke="#732440" stroke-width="1.5" fill="none" pointer-events="none"/><g pointer-events="none"><rect x="278" y="289" width="44" height="22" rx="10" fill="#241928"/><text x="300" y="305" text-anchor="middle" fill="#ffd380" font-size="14" font-weight="bold">USC</text></g>'
+ const places=[[-1.7,2.7,'Koreatown'],[2.2,2.1,'Downtown'],[-3.1,-.1,'West Adams'],[.5,-2.7,'South LA']]
+ const labels=compact&&!$('streets').checked?places.map(([x,y,t])=>'<text class="landmark" text-anchor="middle" x="'+(300+x*54)+'" y="'+(300-y*54)+'">'+t+'</text>').join(''):''
+ tiles.innerHTML=s+labels+'</g><circle cx="300" cy="300" r="270" stroke="#732440" stroke-width="1.5" fill="none" pointer-events="none"/><g pointer-events="none"><rect x="278" y="289" width="44" height="22" rx="10" fill="#241928"/><text x="300" y="305" text-anchor="middle" fill="#ffd380" font-size="14" font-weight="bold">USC</text></g>'
  transform()
- $('legend').innerHTML='0 <span style="display:inline-block;width:86px;height:9px;background:linear-gradient(90deg,#f6e4bd,#b94b46,#511529)"></span> '+peak+' rows'
+ $('legend').innerHTML='0 <span style="display:inline-block;width:64px;height:9px;background:linear-gradient(90deg,#f6e4bd,#b94b46,#511529)"></span> '+peak+' rows'
  $('monthly').innerHTML='<h2>Monthly context · full radius, all five categories</h2><p>'+feed+' · '+year+' · months without data omitted</p>'
  let months=data.months.filter(r=>r[0]===feed&&r[1].startsWith(String(year))).sort()
  $('monthly').innerHTML+=months.map(r=>bar(r[1],r[2],Math.max(...months.map(m=>m[2])))).join('')
+ $('unit').innerHTML+=' · <a href="'+data.urls[feed==='Legacy'?0:2]+'">Source data</a>'
+ $('tip').textContent=cell?fmt(sum(a))+' rows · '+year+' · Details below':compact?'Tap for totals · Zoom for counts':'Select a cell · Drag to pan'
  if(typeof loadReports==='function')loadReports()
 }
 function pick(y){year=y;feed=system(y);draw()}
@@ -80,4 +85,5 @@ function tab(label,fn){
  b.onclick=()=>{for(let t of $('nav').children)t.className='';b.className='active';$('home').hidden=!!fn;$('other').hidden=!fn;if(fn)$('other').innerHTML=fn();else draw()}
  $('nav').append(b);return b
 }
-tab('Map').click()
+window.addEventListener('resize',draw)
+const mapTab=tab('Map')
